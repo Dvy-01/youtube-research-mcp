@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.runtime/
+coverage/
+*.db*
+token.json
+*client*.json
+!.env.example
+.DS_Store
+.env.*
+!.env.example

@@ -1,0 +1,37 @@
+{
+  "name": "youtube-research-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only YouTube research tools for Claude (outliers, transcripts, gaps, audience questions, channel analytics)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "auth": "tsx src/auth.ts",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "prepare": "npm run build",
+    "setup": "node scripts/setup.mjs",
+    "live": "node scripts/live.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^17.2.3",
+    "googleapis": "^166.0.0",
+    "youtube-transcript": "^1.2.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  },
+  "license": "MIT"
+}
