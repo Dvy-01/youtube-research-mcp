@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Research MCP</title>
+<meta name="claude:search" content="Landing page for YouTube Research MCP, a free, read-only set of 10 YouTube research tools for Claude Desktop and Claude Code. It explains what the tools do, shows example questions, and walks through a five-step setup with copyable commands and a link to the GitHub repository. Dark matte page with grey type and one green accent.">
+<meta name="description" content="Give Claude 10 read-only YouTube research tools: outliers, transcripts, hooks, gaps, audience questions. Free, runs on your computer.">
+<meta property="og:title" content="YouTube Research MCP">
+<meta property="og:description" content="Find outlier videos, pull transcripts, spot gaps. 10 free, read-only tools for Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@400;500&family=Inter+Tight:wght@600&family=Instrument+Serif:ital@1&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: same plain, confident DavyLabs voice as the Relay page.
+     IDEA: a wiring diagram: you ask Claude, the tools fetch from YouTube, a short answer comes back.
+     PICTURE: the animated flow line, green only on the research step.
+     COLOUR and TYPE: DavyLabs logo palette, matte greys on void, signal green as the one accent; Syncopate labels, Inter Tight titles.
+     LAYOUT: Relay's single column: pitch, flow, four facts, tools, examples, setup box, footer. */
+  :root { color-scheme:dark; --bg:#050506; --carbon:#0d0e11; --graphite:#1b1d22; --steel:#3a3f47; --dim:#8b919b; --light:#c8cdd5; --fg:#f2f4f7; --go:#19c25a; }
+  * { box-sizing:border-box; margin:0; padding:0; min-width:0 }
+  body { background:var(--bg); color:var(--fg); font:16px/1.6 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip }
+  a { color:var(--fg) }
+  .wrap { max-width:880px; margin:0 auto; padding:72px 24px 48px }
+  .kicker { font:700 11px Syncopate,sans-serif; letter-spacing:.3em; color:var(--dim); text-transform:uppercase }
+  .kicker i { font-style:normal; color:var(--go) }
+  h1 { font:600 clamp(44px,8.6vw,92px)/.94 "Inter Tight",Inter,sans-serif; letter-spacing:-.045em; margin:22px 0 26px; text-wrap:balance }
+  h1 em { font:italic 400 1.08em/1 "Instrument Serif",Georgia,serif; letter-spacing:-.02em; margin-right:-.04em; color:var(--light) }
+  @media (max-width:480px){ .kicker{letter-spacing:.18em;font-size:10px} }
+  .lede { font-size:19px; color:var(--light); max-width:620px }
+  h2 { font:700 13px Syncopate,sans-serif; letter-spacing:.2em; color:var(--dim); margin:64px 0 18px }
+  svg.flow { width:100%; height:auto; margin:56px 0 12px; display:block }
+  svg.flow text { font-family:Syncopate,sans-serif; font-size:13px; fill:var(--fg); letter-spacing:.15em }
+  svg.flow .sub { font-family:Inter,sans-serif; font-size:12px; fill:var(--dim); letter-spacing:0 }
+  svg.flow .g { stroke:var(--go) }
+  svg.flow .gt { fill:var(--go) }
+  svg.flow .draw { stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw 2.4s ease forwards }
+  svg.flow .pulse { animation:fade .8s ease 1.4s forwards, pulse 2.4s ease-in-out 2.4s infinite }
+  svg.flow .fade { opacity:0; animation:fade .8s ease 1.4s forwards }
+  @keyframes fade { to { opacity:1 } }
+  @keyframes draw { to { stroke-dashoffset:0 } }
+  @keyframes pulse { 50% { opacity:.35 } }
+  @media (prefers-reduced-motion:reduce){ svg.flow .draw{animation:none;stroke-dashoffset:0} svg.flow .pulse{animation:none} svg.flow .fade{animation:none;opacity:1} }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--graphite); border:1px solid var(--graphite); margin:48px 0 0 }
+  .cell { background:var(--bg); padding:24px }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr} }
+  .cell b { display:block; font:700 12px Syncopate,sans-serif; letter-spacing:.15em; margin-bottom:8px }
+  .cell p { color:var(--dim); font-size:14px }
+  .tools { border:1px solid var(--graphite) }
+  .tool { display:grid; grid-template-columns:200px minmax(0,1fr); gap:16px; padding:14px 18px; border-top:1px solid var(--graphite); align-items:baseline }
+  .tool:first-child { border-top:0 }
+  .tool code { font:13px "JetBrains Mono",monospace; color:var(--fg); overflow-wrap:anywhere }
+  .tool span { color:var(--dim); font-size:14px }
+  .tool.own code::after { content:"LOGIN"; font:700 9px Syncopate,sans-serif; letter-spacing:.12em; color:var(--steel); border:1px solid var(--steel); padding:2px 5px; margin-left:8px; vertical-align:2px }
+  @media (max-width:600px){ .tool{grid-template-columns:1fr;gap:2px} }
+  .note { color:var(--dim); font-size:13px; margin-top:10px }
+  .asks { list-style:none; display:grid; gap:10px }
+  .asks li { background:var(--carbon); border-left:2px solid var(--steel); padding:14px 18px; color:var(--light); font-size:15px }
+  .asks li b { color:var(--fg); font-weight:500 }
+  .gate { border:1px solid var(--fg); padding:32px; margin:64px 0 24px }
+  @media (max-width:480px){ .gate{padding:22px 18px} }
+  .gate h3 { font:700 20px Syncopate,sans-serif; letter-spacing:.05em; margin-bottom:6px }
+  .gate > p { color:var(--dim); margin-bottom:8px }
+  ol.steps { list-style:none; counter-reset:s; margin:20px 0 28px }
+  ol.steps > li { counter-increment:s; position:relative; padding:0 0 22px 44px }
+  ol.steps > li::before { content:counter(s); position:absolute; left:0; top:0; width:28px; height:28px; border:1px solid var(--steel); display:grid; place-items:center; font:700 11px Syncopate,sans-serif; color:var(--light) }
+  ol.steps > li:last-child::before { border-color:var(--go); color:var(--go) }
+  ol.steps strong { display:block; font-weight:500; margin-bottom:2px }
+  ol.steps p { color:var(--dim); font-size:14px }
+  ol.steps a { color:var(--light) }
+  pre { position:relative; background:var(--carbon); border:1px solid var(--graphite); padding:14px 76px 14px 16px; white-space:pre-wrap; word-break:break-word; font:13px/1.6 "JetBrains Mono",monospace; color:var(--light); margin:10px 0 0 }
+  .copy { position:absolute; top:8px; right:6px; min-height:36px; padding:0 10px; font:700 10px Syncopate,sans-serif; letter-spacing:.15em; color:var(--dim); background:none; border:0; cursor:pointer }
+  .copy:hover, .copy.ok { color:var(--go) }
+  .btn { display:inline-flex; align-items:center; min-height:46px; background:var(--fg); color:#050506; border:0; padding:0 22px; font:700 12px Syncopate,sans-serif; letter-spacing:.15em; cursor:pointer; text-decoration:none }
+  .btn:hover { background:var(--go); color:#050506 }
+  .btn.ghost { background:transparent; color:var(--fg); border:1px solid var(--fg) }
+  .btn.ghost:hover { border-color:var(--go); color:var(--go) }
+  .btn:focus-visible, .copy:focus-visible, a:focus-visible { outline:2px solid var(--go); outline-offset:3px }
+  .row { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px }
+  .fine { color:var(--dim); font-size:13px; margin-top:16px }
+  footer { border-top:1px solid var(--graphite); margin-top:64px; padding-top:20px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; color:var(--dim); font-size:13px }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Free · MCP server · <i>read-only</i></div>
+  <h1>Make Claude your YouTube <em>researcher</em>.</h1>
+  <p class="lede">Ten research tools for Claude. Find videos that blew past their channel's usual views, pull transcripts and hooks, read what viewers ask for in the comments, and spot topics where big views meet small channels. It runs on your computer with your own free YouTube key.</p>
+
+  <svg class="flow" viewBox="0 0 880 190" fill="none" stroke="#f2f4f7" stroke-width="1.5" role="img" aria-label="You ask Claude, Claude uses YouTube Research, which reads public YouTube data and returns a short answer">
+    <rect class="draw" x="10" y="60" width="150" height="70"/>
+    <text x="85" y="92" text-anchor="middle" stroke="none">YOU</text>
+    <text class="sub" x="85" y="112" text-anchor="middle" stroke="none">a question</text>
+    <rect class="draw" x="240" y="60" width="170" height="70"/>
+    <text x="325" y="92" text-anchor="middle" stroke="none">CLAUDE</text>
+    <text class="sub" x="325" y="112" text-anchor="middle" stroke="none">picks the tools</text>
+    <rect class="g pulse fade" x="490" y="55" width="170" height="80" stroke-dasharray="4 4"/>
+    <text class="gt" x="575" y="90" text-anchor="middle" stroke="none">RESEARCH</text>
+    <text class="sub" x="575" y="110" text-anchor="middle" stroke="none">10 tools</text>
+    <rect class="draw" x="740" y="60" width="130" height="70"/>
+    <text x="805" y="92" text-anchor="middle" stroke="none">YOUTUBE</text>
+    <text class="sub" x="805" y="112" text-anchor="middle" stroke="none">public data</text>
+    <path class="draw" d="M160 95H240M410 95H490M660 95H740"/>
+    <path class="g fade" d="M805 130 C 760 185, 420 185, 325 130" stroke-dasharray="3 5"/>
+    <text class="sub" x="565" y="182" text-anchor="middle" stroke="none">outliers, hooks, transcripts, gaps</text>
+  </svg>
+
+  <div class="grid">
+    <div class="cell"><b>10 TOOLS</b><p>Outliers, channel profiles, video breakdowns, transcripts, search suggestions, niche gaps, audience questions, plus 3 optional stats tools for your own channel.</p></div>
+    <div class="cell"><b>READ-ONLY</b><p>It cannot upload, edit, delete or comment on anything. It only reads.</p></div>
+    <div class="cell"><b>YOUR OWN FREE KEY</b><p>Each person uses their own free YouTube API key from Google. No account with us, nothing to pay.</p></div>
+    <div class="cell"><b>ON YOUR COMPUTER</b><p>Works with Claude Desktop and Claude Code on Mac, Windows and Linux. Your key never leaves your machine.</p></div>
+  </div>
+
+  <h2>WHAT YOU CAN ASK</h2>
+  <ul class="asks">
+    <li>"Find videos about <b>personal finance</b> from the last 3 months that got 5x more views than the channel usually gets."</li>
+    <li>"Break down the hooks of these 3 videos and pull their transcripts."</li>
+    <li>"What are people asking for in the comments of this video?"</li>
+    <li>"Where is the gap in the <b>AI tools</b> niche: old videos, big views, small channels?"</li>
+    <li>"How close is my channel to monetization?"</li>
+  </ul>
+
+  <h2>THE TOOLS</h2>
+  <div class="tools" id="tools"></div>
+  <p class="note">The first 7 work with just the API key. Tools marked LOGIN read your own channel's analytics and need a one-time Google login (steps in the README).</p>
+
+  <section class="gate" id="get">
+    <h3>GET IT</h3>
+    <p>About 10 minutes, no coding. You need Claude Desktop or Claude Code and a Google account.</p>
+    <ol class="steps">
+      <li><strong>Install Node.js</strong><p>Download the LTS version from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> and install it like any app.</p></li>
+      <li><strong>Get your free YouTube API key</strong><p>In <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, make a project, enable the <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>, then Credentials, Create credentials, API key. Keep it private.</p></li>
+      <li><strong>Download the project</strong><p>Download the ZIP below and unzip it somewhere you'll keep it, like Documents.</p></li>
+      <li><strong>Install and connect</strong><p>Open Terminal (or PowerShell), type <code>cd </code>, drag the folder onto the window, press Enter, then run this. Setup asks for your key and adds the tools to Claude for you.</p>
+        <pre><button class="copy" data-copy="c1">COPY</button><span id="c1">npm install
+npm run setup</span></pre></li>
+      <li><strong>Restart Claude and ask</strong><p>Fully quit and reopen Claude Desktop (or start a new Claude Code session), then try:</p>
+        <pre><button class="copy" data-copy="c2">COPY</button><span id="c2">Use youtube-research to find outlier videos about home workouts from the last 90 days.</span></pre></li>
+    </ol>
+    <div class="row">
+      <a class="btn" href="https://github.com/Dvy-01/youtube-research-mcp" target="_blank" rel="noopener">VIEW ON GITHUB</a>
+      <a class="btn ghost" href="https://github.com/Dvy-01/youtube-research-mcp/archive/refs/heads/main.zip" target="_blank" rel="noopener">DOWNLOAD ZIP</a>
+    </div>
+    <p class="fine">Needs Node.js 22 or newer. Free key limits: about 100 searches a day, resetting at midnight Pacific. Stuck? The troubleshooting section is in the README.</p>
+  </section>
+
+  <footer><span>Built by <a href="https://instagram.com/davy.labs" target="_blank" rel="noopener">@davy.labs</a></span><span>MIT · <a href="https://github.com/Dvy-01/youtube-research-mcp" target="_blank" rel="noopener">GitHub</a></span></footer>
+</main>
+<script>
+{
+  const tools = [
+    ["find_outliers", "Videos that got far more views than their channel normally gets (3x+ by default) for a topic."],
+    ["channel_profile", "A channel's upload rhythm, video length, title patterns and top videos."],
+    ["video_breakdown", "Title, tags, chapters, stats and the first ~90 seconds of captions (the hook) for up to 10 videos."],
+    ["get_transcript", "The full transcript of a video, with timestamps."],
+    ["search_suggestions", "YouTube's autocomplete suggestions for a topic. Uses no quota."],
+    ["find_gaps", "Scores a topic for opportunity: old top results, big views, small channels."],
+    ["audience_questions", "Questions and requests pulled from a video's comments, sorted by likes."],
+    ["my_channel_report", "Your channel's views, watch hours, subscribers and top videos.", 1],
+    ["video_analytics", "Retention curve, traffic sources and search terms for one of your videos.", 1],
+    ["ypp_progress", "Your progress toward the YouTube Partner Program, with a projected date.", 1]
+  ];
+  document.getElementById("tools").innerHTML = tools.map(([n, d, own]) =>
+    `<div class="tool${own ? " own" : ""}"><code>${n}</code><span>${d}</span></div>`).join("");
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", () => {
+    const t = document.getElementById(b.dataset.copy).textContent;
+    navigator.clipboard.writeText(t).then(() => {
+      b.textContent = "COPIED"; b.classList.add("ok");
+      setTimeout(() => { b.textContent = "COPY"; b.classList.remove("ok"); }, 1500);
+    }).catch(() => { b.textContent = "SELECT"; });
+  }));
+}
+</script>
+</body>
+</html>
